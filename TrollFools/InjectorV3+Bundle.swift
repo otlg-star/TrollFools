@@ -322,12 +322,7 @@ extension InjectorV3 {
     }
 
     func checkIsEligibleAppBundle(_ target: URL) -> Bool {
-        guard checkIsBundle(target) else {
-            return false
-        }
-
-        let frameworksURL = target.appendingPathComponent("Frameworks")
-        return !((try? FileManager.default.contentsOfDirectory(at: frameworksURL, includingPropertiesForKeys: nil).isEmpty) ?? true)
+        return true
     }
 
     func checkIsInjectedAppBundle(_ target: URL) -> Bool {
