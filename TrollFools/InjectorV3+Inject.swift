@@ -243,7 +243,7 @@ extension InjectorV3 {
             )
         }
 
-        return selectedMachO
+        return selectedMachO ?? (try? locateExecutableInBundle(bundleURL))
     }
 
     fileprivate static func findResource(_ name: String, fileExtension: String) -> URL {
